@@ -378,5 +378,7 @@ class DatabaseSeeder extends Seeder
                 array_merge($article, ['is_published' => true])
             );
         }
+
+        $this->call(BusinessOpsSeeder::class);
     }
 }

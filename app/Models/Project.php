@@ -9,20 +9,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Project extends Model
 {
     protected $fillable = [
-        'project_number', 'customer_id', 'assigned_to', 'title', 'description',
-        'status', 'priority', 'site_address', 'sqft', 'estimated_value',
-        'actual_value', 'start_date', 'target_date', 'completed_at',
+        'job_number', 'customer_id', 'title', 'service_type', 'status', 'priority',
+        'percent_complete', 'assigned_to', 'sq_ft', 'quoted_amount', 'final_amount',
+        'start_date', 'end_date', 'site_address', 'notes',
     ];
 
     protected function casts(): array
     {
         return [
-            'sqft' => 'decimal:2',
-            'estimated_value' => 'decimal:2',
-            'actual_value' => 'decimal:2',
+            'sq_ft' => 'decimal:2',
+            'quoted_amount' => 'decimal:2',
+            'final_amount' => 'decimal:2',
+            'percent_complete' => 'integer',
             'start_date' => 'date',
-            'target_date' => 'date',
-            'completed_at' => 'date',
+            'end_date' => 'date',
         ];
     }
 
@@ -44,5 +44,20 @@ class Project extends Model
     public function appointments(): HasMany
     {
         return $this->hasMany(Appointment::class);
+    }
+
+    public function workOrders(): HasMany
+    {
+        return $this->hasMany(WorkOrder::class);
+    }
+
+    public function expenses(): HasMany
+    {
+        return $this->hasMany(Expense::class);
+    }
+
+    public function timeEntries(): HasMany
+    {
+        return $this->hasMany(TimeEntry::class);
     }
 }
